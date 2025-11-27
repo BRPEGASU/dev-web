@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard de Monitoramento</h1>
+
+<div class="stats">
+    <div class="card">
+        <p>Total Transações</p>
+        <h3>{{ total }}</h3>
+    </div>
+    <div class="card alert-card">
+        <p>Alertas Críticos (>100k)</p>
+        <h3>{{ suspeitas }}</h3>
+    </div>
+    <div class="card">
+        <p>Valor Movimentado</p>
+        <h3>R$ {{ valor_total }}</h3>
+    </div>
+</div>
+
+<div class="card" style="margin-top: 20px; background-color: #f8fbff; border: 1px solid #dbeafe;">
+    <h3 style="font-size: 1.2rem; display: flex; align-items: center;">
+        🤖 Análise Detalhada (Llama 3)
+    </h3>
+    <div style="background: white; padding: 15px; border-radius: 8px; margin-top: 10px; white-space: pre-wrap; font-family: monospace; max-height: 400px; overflow-y: auto; border: 1px solid #eee;">
+        {{ analise_ia }}
+    </div>
+</div>
+
+<div class="card" style="margin-top: 20px;">
+    <h3>Ações Rápidas</h3>
+    <div style="display: flex; gap: 10px; margin-top: 15px;">
+        <a href="{{ url_for('upload') }}" class="btn">Nova Análise IA</a>
+        <a href="{{ url_for('relatorios', tipo='suspeitas') }}" class="btn btn-warning">Ver Grid de Suspeitas</a>
+    </div>
+</div>
+{% endblock %}

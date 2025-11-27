@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="header-flex">
+    <h1>Logs de Auditoria (Imutável)</h1>
+    <a href="{{ url_for('exportar', tipo='logs') }}" class="btn">📥 Exportar Logs</a>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Data/Hora</th>
+                <th>Usuário</th>
+                <th>Ação</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for log in logs %}
+            <tr>
+                <td>{{ log.id }}</td>
+                <td>{{ log.data_hora }}</td>
+                <td>{{ log.usuario }}</td>
+                <td>{{ log.acao }}</td>
+                <td>{{ log.status }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

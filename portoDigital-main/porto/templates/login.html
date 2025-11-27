@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="login-container">
+    <div class="card login-card">
+        <h1>Acesso ao Sistema</h1>
+        <form method="POST">
+            <input type="text" name="username" placeholder="Usuário (ex: analista)" required>
+            <input type="password" name="password" placeholder="Senha" required>
+            <button type="submit">Entrar</button>
+        </form>
+        <p style="font-size: 0.8rem; margin-top: 10px; color: #666;">
+            Usuários demo: analista / gerente / auditor (Senha: 123)
+        </p>
+    </div>
+</div>
+{% endblock %}

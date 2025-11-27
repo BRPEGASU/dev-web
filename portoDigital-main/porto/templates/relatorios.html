@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="header-flex">
+    <h1>Relatório de Transações</h1>
+    <div>
+        <a href="{{ url_for('exportar', tipo='transacoes') }}" class="btn">📥 Exportar CSV</a>
+    </div>
+</div>
+
+<div class="filters">
+    <a href="{{ url_for('relatorios') }}">Todos</a> | 
+    <a href="{{ url_for('relatorios', tipo='suspeitas') }}" style="color: #d32f2f;">Apenas Suspeitas</a>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Arquivo</th>
+                <th>Valor</th>
+                <th>Status</th>
+                <th>Justificativa IA</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for t in transacoes %}
+            <tr class="{{ 'row-suspeita' if t.status == 'SUSPEITA' else '' }}">
+                <td>{{ t.id_transacao }}</td>
+                <td>{{ t.arquivo }}</td>
+                <td>R$ {{ t.valor }}</td>
+                <td>
+                    <span class="badge {{ 'badge-danger' if t.status == 'SUSPEITA' else 'badge-success' }}">
+                        {{ t.status }}
+                    </span>
+                </td>
+                <td>{{ t.justificativa }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

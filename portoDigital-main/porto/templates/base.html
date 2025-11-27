@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>SQUAD 07 - Compliance System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    {% if session.get('user') %}
+    <nav class="sidebar">
+        <div class="logo">
+            <h2>lastStand
+            </h2>
+            <p>{{ session['role'] }}</p>
+        </div>
+        <ul>
+            <li><a href="{{ url_for('dashboard') }}">📊 Dashboard</a></li>
+            <li><a href="{{ url_for('upload') }}">📂 Upload CSV</a></li>
+            <li><a href="{{ url_for('relatorios') }}">📑 Relatórios</a></li>
+            <li><a href="{{ url_for('logs') }}">📝 Auditoria</a></li>
+            <li><a href="{{ url_for('logout') }}" class="logout">Sair</a></li>
+        </ul>
+    </nav>
+    {% endif %}
+
+    <main class="content">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="alert">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        {% block content %}{% endblock %}
+    </main>
+<main class="content">
+        </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

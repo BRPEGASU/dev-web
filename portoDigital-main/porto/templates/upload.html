@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Upload de Transações</h1>
+<div class="card upload-area">
+    <form action="/upload" method="post" enctype="multipart/form-data">
+        <label for="file" class="upload-label">
+            📂 Selecione arquivos CSV (Permite múltiplos)
+        </label>
+        <input type="file" id="file" name="file" accept=".csv" multiple required>
+        <button type="submit" class="btn-primary">🚀 Processar Lote</button>
+    </form>
+    <p class="hint">O sistema aplicará regras automáticas e integração com Llama.</p>
+</div>
+{% endblock %}
